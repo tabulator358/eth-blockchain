@@ -33,6 +33,8 @@ const config: HardhatUserConfig = {
             // https://docs.soliditylang.org/en/latest/using-the-compiler.html#optimizer-options
             runs: 200,
           },
+          // Required by PredictionMarketV2.createMarket (otherwise: Stack too deep).
+          viaIR: true,
         },
       },
     ],
@@ -48,9 +50,12 @@ const config: HardhatUserConfig = {
     // View the networks that are pre-configured.
     // If the network you are looking for is not here you can add new network settings
     hardhat: {
+      chainId: 31337,
+      // Always fork Base mainnet so the local node mirrors real Base state
+      // (0x ExchangeProxy, WETH, etc.). chainId pinned to 31337 for SE-2 compat.
       forking: {
-        url: `https://eth-mainnet.alchemyapi.io/v2/${providerApiKey}`,
-        enabled: process.env.MAINNET_FORKING_ENABLED === "true",
+        url: process.env.BASE_FORK_URL || `https://base-mainnet.g.alchemy.com/v2/${providerApiKey}`,
+        enabled: true,
       },
     },
     mainnet: {

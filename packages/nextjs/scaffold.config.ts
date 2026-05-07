@@ -38,7 +38,9 @@ const scaffoldConfig = {
   // - "localNetworksOnly": only show when all target networks are local (hardhat/anvil)
   // - "allNetworks": show on any configured target networks
   // - "disabled": completely disable
-  burnerWalletMode: "localNetworksOnly",
+  // Disabled: burner wallet on hardhat fork was getting auto-selected over MetaMask,
+  // making 0x order signatures recover to a random address the funded accounts couldn't honor.
+  burnerWalletMode: "disabled",
 } as const satisfies ScaffoldConfig;
 
 export default scaffoldConfig;
