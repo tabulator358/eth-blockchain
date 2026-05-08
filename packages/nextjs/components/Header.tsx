@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { hardhat } from "viem/chains";
 import {
   ArrowsRightLeftIcon,
+  BanknotesIcon,
   Bars3Icon,
   BugAntIcon,
   ChartBarIcon,
@@ -40,6 +41,11 @@ export const menuLinks: HeaderMenuLink[] = [
     label: "0x Orders",
     href: "/orders",
     icon: <ArrowsRightLeftIcon className="h-4 w-4" />,
+  },
+  {
+    label: "Balances",
+    href: "/balances",
+    icon: <BanknotesIcon className="h-4 w-4" />,
   },
   {
     label: "Debug Contracts",

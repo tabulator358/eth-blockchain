@@ -2,12 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 
-// Persist 0x v4 signed limit orders to a CSV file at packages/nextjs/data/orders.csv.
-// Layout: id,createdAt,maker,taker,makerToken,takerToken,makerAmount,takerAmount,expiry,salt,chainId,verifyingContract,pool,signatureType,signatureV,signatureR,signatureS,note
+// Persist TabClob signed limit orders to packages/nextjs/data/orders.csv.
+// Layout: id,createdAt,maker,taker,makerToken,takerToken,makerAmount,takerAmount,expiry,salt,chainId,verifyingContract,signature,note
 
 const CSV_PATH = path.join(process.cwd(), "data", "orders.csv");
 const HEADER =
-  "id,createdAt,maker,taker,makerToken,takerToken,makerAmount,takerAmount,expiry,salt,chainId,verifyingContract,pool,signatureType,signatureV,signatureR,signatureS,note";
+  "id,createdAt,maker,taker,makerToken,takerToken,makerAmount,takerAmount,expiry,salt,chainId,verifyingContract,signature,note";
 
 const columnOrder = HEADER.split(",");
 

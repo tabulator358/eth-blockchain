@@ -7,7 +7,7 @@ import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 const deployedContracts = {
   31337: {
     ConditionalTokens: {
-      address: "0x2b4524674a0E338730Ce93B2D79158C5a12515d7",
+      address: "0x15A13cD633AcCC18e835475dEF453f0c3A9f73a8",
       abi: [
         {
           inputs: [],
@@ -964,10 +964,10 @@ const deployedContracts = {
         supportsInterface: "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
         uri: "@openzeppelin/contracts/token/ERC1155/ERC1155.sol",
       },
-      deployedOnBlock: 45696621,
+      deployedOnBlock: 45696649,
     },
     PositionWrapper: {
-      address: "0xC0d8eD12D391Eb0Ca9C0d119CDDb7bb6c802Cdd9",
+      address: "0xEc5dc5019d639481133773A64E92bD1cbaD389EA",
       abi: [
         {
           inputs: [
@@ -1492,10 +1492,10 @@ const deployedContracts = {
         onERC1155Received: "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
         supportsInterface: "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
       },
-      deployedOnBlock: 45696625,
+      deployedOnBlock: 45696653,
     },
     PositionWrapperFactory: {
-      address: "0xce36eD381339F92d1a0db5592dd41EbB96DAD842",
+      address: "0xDEB26B8879E060Be082c75F2e71Af0a3882c1Ea0",
       abi: [
         {
           inputs: [
@@ -1689,10 +1689,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 45696627,
+      deployedOnBlock: 45696655,
     },
     PredictionMarketV2: {
-      address: "0x08528a997F87b2fD9016fe2A6f9be36789541952",
+      address: "0x423B8D8182becB73780F2873170f670E51C3A867",
       abi: [
         {
           inputs: [
@@ -2612,10 +2612,10 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 45696623,
+      deployedOnBlock: 45696651,
     },
     TABcoin: {
-      address: "0xC7024644E7ee78131F3C2288a655576468958eC5",
+      address: "0x914aBaf12180776C5652D30851B78fF0EE8D6E49",
       abi: [
         {
           inputs: [],
@@ -3154,10 +3154,440 @@ const deployedContracts = {
         burn: "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
         burnFrom: "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
       },
-      deployedOnBlock: 45696619,
+      deployedOnBlock: 45696647,
+    },
+    TabClob: {
+      address: "0x965D197Cd94e0c8bf1fD3acc6EEbe414758C53B5",
+      abi: [
+        {
+          inputs: [],
+          stateMutability: "nonpayable",
+          type: "constructor",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "target",
+              type: "address",
+            },
+          ],
+          name: "AddressEmptyCode",
+          type: "error",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "account",
+              type: "address",
+            },
+          ],
+          name: "AddressInsufficientBalance",
+          type: "error",
+        },
+        {
+          inputs: [],
+          name: "FailedInnerCall",
+          type: "error",
+        },
+        {
+          inputs: [],
+          name: "InvalidShortString",
+          type: "error",
+        },
+        {
+          inputs: [],
+          name: "ReentrancyGuardReentrantCall",
+          type: "error",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "token",
+              type: "address",
+            },
+          ],
+          name: "SafeERC20FailedOperation",
+          type: "error",
+        },
+        {
+          inputs: [
+            {
+              internalType: "string",
+              name: "str",
+              type: "string",
+            },
+          ],
+          name: "StringTooLong",
+          type: "error",
+        },
+        {
+          anonymous: false,
+          inputs: [],
+          name: "EIP712DomainChanged",
+          type: "event",
+        },
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: true,
+              internalType: "bytes32",
+              name: "orderHash",
+              type: "bytes32",
+            },
+            {
+              indexed: true,
+              internalType: "address",
+              name: "maker",
+              type: "address",
+            },
+          ],
+          name: "OrderCanceled",
+          type: "event",
+        },
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: true,
+              internalType: "bytes32",
+              name: "orderHash",
+              type: "bytes32",
+            },
+            {
+              indexed: true,
+              internalType: "address",
+              name: "maker",
+              type: "address",
+            },
+            {
+              indexed: true,
+              internalType: "address",
+              name: "taker",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "address",
+              name: "makerToken",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "address",
+              name: "takerToken",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "uint128",
+              name: "makerAmount",
+              type: "uint128",
+            },
+            {
+              indexed: false,
+              internalType: "uint128",
+              name: "takerAmount",
+              type: "uint128",
+            },
+          ],
+          name: "OrderFilled",
+          type: "event",
+        },
+        {
+          inputs: [],
+          name: "DOMAIN_SEPARATOR",
+          outputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "ORDER_TYPEHASH",
+          outputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              components: [
+                {
+                  internalType: "address",
+                  name: "maker",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "taker",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "makerToken",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "takerToken",
+                  type: "address",
+                },
+                {
+                  internalType: "uint128",
+                  name: "makerAmount",
+                  type: "uint128",
+                },
+                {
+                  internalType: "uint128",
+                  name: "takerAmount",
+                  type: "uint128",
+                },
+                {
+                  internalType: "uint64",
+                  name: "expiry",
+                  type: "uint64",
+                },
+                {
+                  internalType: "uint256",
+                  name: "salt",
+                  type: "uint256",
+                },
+              ],
+              internalType: "struct TabClob.Order",
+              name: "o",
+              type: "tuple",
+            },
+          ],
+          name: "cancel",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          name: "canceled",
+          outputs: [
+            {
+              internalType: "bool",
+              name: "",
+              type: "bool",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "eip712Domain",
+          outputs: [
+            {
+              internalType: "bytes1",
+              name: "fields",
+              type: "bytes1",
+            },
+            {
+              internalType: "string",
+              name: "name",
+              type: "string",
+            },
+            {
+              internalType: "string",
+              name: "version",
+              type: "string",
+            },
+            {
+              internalType: "uint256",
+              name: "chainId",
+              type: "uint256",
+            },
+            {
+              internalType: "address",
+              name: "verifyingContract",
+              type: "address",
+            },
+            {
+              internalType: "bytes32",
+              name: "salt",
+              type: "bytes32",
+            },
+            {
+              internalType: "uint256[]",
+              name: "extensions",
+              type: "uint256[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              components: [
+                {
+                  internalType: "address",
+                  name: "maker",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "taker",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "makerToken",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "takerToken",
+                  type: "address",
+                },
+                {
+                  internalType: "uint128",
+                  name: "makerAmount",
+                  type: "uint128",
+                },
+                {
+                  internalType: "uint128",
+                  name: "takerAmount",
+                  type: "uint128",
+                },
+                {
+                  internalType: "uint64",
+                  name: "expiry",
+                  type: "uint64",
+                },
+                {
+                  internalType: "uint256",
+                  name: "salt",
+                  type: "uint256",
+                },
+              ],
+              internalType: "struct TabClob.Order",
+              name: "o",
+              type: "tuple",
+            },
+            {
+              internalType: "bytes",
+              name: "signature",
+              type: "bytes",
+            },
+          ],
+          name: "fill",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          name: "filled",
+          outputs: [
+            {
+              internalType: "bool",
+              name: "",
+              type: "bool",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              components: [
+                {
+                  internalType: "address",
+                  name: "maker",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "taker",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "makerToken",
+                  type: "address",
+                },
+                {
+                  internalType: "address",
+                  name: "takerToken",
+                  type: "address",
+                },
+                {
+                  internalType: "uint128",
+                  name: "makerAmount",
+                  type: "uint128",
+                },
+                {
+                  internalType: "uint128",
+                  name: "takerAmount",
+                  type: "uint128",
+                },
+                {
+                  internalType: "uint64",
+                  name: "expiry",
+                  type: "uint64",
+                },
+                {
+                  internalType: "uint256",
+                  name: "salt",
+                  type: "uint256",
+                },
+              ],
+              internalType: "struct TabClob.Order",
+              name: "o",
+              type: "tuple",
+            },
+          ],
+          name: "hashOrder",
+          outputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+      ],
+      inheritedFunctions: {
+        eip712Domain: "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+      },
+      deployedOnBlock: 45696657,
     },
     YourContract: {
-      address: "0xf228dd1605bB76D8E33e6bc78a86cBed45509968",
+      address: "0x3b7910AB690621738AC2d5D157DCf911a9Ec1dcc",
       abi: [
         {
           inputs: [
@@ -3298,7 +3728,7 @@ const deployedContracts = {
         },
       ],
       inheritedFunctions: {},
-      deployedOnBlock: 45696617,
+      deployedOnBlock: 45696645,
     },
   },
 } as const;
